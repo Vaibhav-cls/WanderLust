@@ -11,7 +11,8 @@ const MONGO_URL = process.env.MONGO_ATLAS_URL;
 const path = require("path");
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStoreModule = require("connect-mongo");
+const MongoStore = MongoStoreModule.MongoStore || MongoStoreModule.default;
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -86,7 +87,7 @@ app.use("/", userRouter);
 app.get("/", (req, res) => { 
   res.redirect("/listings");
 });
-app.all("*", (req, res, next) => {
+app.all("/{*splat}", (req, res, next) => {
   next(new ExpressError(404, "Page not found"));
 });
 
